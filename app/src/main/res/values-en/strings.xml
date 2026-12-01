@@ -27,5 +27,8 @@
     <string name="fav">fav</string>
     <string name="notifications">Notifications</string>
     <string name="opciones">Options</string>
+    <string name="search">Search</string>
+    <string name="sort">Sort</string>
+    <string name="settings">Settings</string>
 
 </resources>
