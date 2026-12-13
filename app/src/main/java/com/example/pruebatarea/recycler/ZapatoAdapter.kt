@@ -3,6 +3,7 @@ package com.example.pruebatarea.recycler
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.example.pruebatarea.R
 import com.example.pruebatarea.databinding.ItemZapatoBinding
 
@@ -30,6 +31,11 @@ class ZapatoAdapter(var items: List<Zapato>) :
         fun bind(data: Zapato) {
             binding.itemTitulo.text = data.titulo
             binding.itemDescripcion.text = data.descripcion
+
+            Glide
+                .with(binding.root.context)
+                .load(data.imagen)
+                .into(binding.ImageViewItem)
 
             if (data.fav)
                 binding.fav.setImageResource(R.drawable.ic_fav_true)
