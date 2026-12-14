@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">PruebaTarea</string>
+    <string name="app_name">ZAPMAN</string>
     <string name="zapman">ZAPMAN</string>
     <string name="iniciar_sesion">Login</string>
     <string name="registrarse">Sign In</string>
