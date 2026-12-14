@@ -10,10 +10,18 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.navigation.fragment.NavHostFragment
 import com.example.pruebatarea.databinding.ActivityMainBinding
+import android.view.Menu
+import android.view.MenuInflater
+import android.view.MenuItem
+import androidx.activity.viewModels
+import androidx.appcompat.widget.SearchView
+import androidx.core.view.MenuProvider
+import com.example.pruebatarea.viewmodels.ListViewModel
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
+    val viewModel: ListViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?)
     {
@@ -68,6 +76,69 @@ class MainActivity : AppCompatActivity() {
                 else -> false
             }
         }
+
+        /* DRAWER MENU */
+        binding.navigationView.setNavigationItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.listFragment -> {
+                    navController.navigate(R.id.listFragment)
+                    binding.drawerLayout.closeDrawers()
+                    true
+                }
+                R.id.contactFragment -> {
+                    navController.navigate(R.id.contactFragment)
+                    binding.drawerLayout.closeDrawers()
+                    true
+                }
+                R.id.preferencesFragment -> {
+                    navController.navigate(R.id.preferencesFragment)
+                    binding.drawerLayout.closeDrawers()
+                    true
+                }
+                R.id.logout -> {
+                    navController.navigate(R.id.fragment_inicio_sesion4)
+                    binding.drawerLayout.closeDrawers()
+                    true
+                }
+                else -> false
+            }
+        }
+
+        /* TOOLBAR */
+        addMenuProvider(object : MenuProvider {
+
+            /* Infla la vista del menú */
+            override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
+                menuInflater.inflate(R.menu.toolbar, menu)
+
+                val searchItem = menu.findItem(R.id.action_search)
+                val searchView = searchItem.actionView as SearchView
+
+                searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
+                    override fun onQueryTextSubmit(query: String?): Boolean {
+                        return false
+                    }
+
+                    override fun onQueryTextChange(newText: String?): Boolean {
+                        if (newText != null)
+                            viewModel.filterZapatos(newText)
+
+                        return true
+                    }
+                })
+            }
+
+            /* Gestiona evento onClick */
+            override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
+                return when (menuItem.itemId) {
+                    R.id.action_sort -> {
+                        viewModel.sortZapatos()
+                        true
+                    }
+                    else -> false
+                }
+            }
+        })
         
 
 

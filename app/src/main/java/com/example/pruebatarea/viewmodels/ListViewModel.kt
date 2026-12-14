@@ -17,17 +17,33 @@ class ListViewModel : ViewModel() {
         Zapato(4, "Vans Old Skool", "Zapatilla skate con la banda lateral característica de la marca", R.drawable.vans),
         Zapato(5, "New Balance 574", "Comoda y versatil, mezcla de ante y malla para el dia a dia.",R.drawable.new_balance),
         Zapato(6, "Puma Suede Classic", "Ante suave y estilo retro, un básico desde los años 60",R.drawable.puma),
-        Zapato(7, "Pie", "Novedad, pies",R.drawable.pies )
     )
 
     private val _filteredZapatos = MutableStateFlow<List<Zapato>>(zapatos)
     val filteredZapatos: StateFlow<List<Zapato>> = _filteredZapatos.asStateFlow()
 
-    fun filterZapatos(searchText: String) {
-        if (searchText.isBlank())
-            _filteredZapatos.value = zapatos
-        else
-            _filteredZapatos.value =
-                zapatos.filter { it.titulo.contains(searchText, ignoreCase = true) }
+    private var searchText = ""
+    private var ascending: Boolean? = null   // null = orden original
+
+    fun filterZapatos(text: String) {
+        searchText = text
+        updateList()
+    }
+
+    fun sortZapatos() {
+        ascending = ascending != true         // null -> true -> false -> true ...
+        updateList()
+    }
+
+    private fun updateList() {
+        val filtered =
+            if (searchText.isBlank()) zapatos
+            else zapatos.filter { it.titulo.contains(searchText, ignoreCase = true) }
+
+        _filteredZapatos.value = when (ascending) {
+            true -> filtered.sortedBy { it.titulo.lowercase() }
+            false -> filtered.sortedByDescending { it.titulo.lowercase() }
+            null -> filtered
+        }
     }
 }
