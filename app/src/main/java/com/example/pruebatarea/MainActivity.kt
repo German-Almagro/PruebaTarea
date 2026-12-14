@@ -17,6 +17,7 @@ import androidx.activity.viewModels
 import androidx.appcompat.widget.SearchView
 import androidx.core.view.MenuProvider
 import com.example.pruebatarea.viewmodels.ListViewModel
+import androidx.drawerlayout.widget.DrawerLayout
 
 class MainActivity : AppCompatActivity() {
 
@@ -31,6 +32,8 @@ class MainActivity : AppCompatActivity() {
         val view = binding.root
         setContentView(view)
 
+        setSupportActionBar(binding.toolbar)
+
         /* Manejo del botón en la barra superior */
         val toggle = ActionBarDrawerToggle(
             this, binding.drawerLayout, binding.toolbar,
@@ -38,7 +41,6 @@ class MainActivity : AppCompatActivity() {
             R.string.navigation_drawer_close
         )
 
-        setSupportActionBar(binding.toolbar)
 
         binding.drawerLayout.addDrawerListener(toggle)
         toggle.syncState()
@@ -50,12 +52,25 @@ class MainActivity : AppCompatActivity() {
         val navController = navHostFragment.navController
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
-            when (destination.id) {
+
+            val enPantallaPrincipal = when (destination.id) {
                 R.id.listFragment,
                 R.id.contactFragment,
-                R.id.preferencesFragment -> binding.bottomNavigation.isVisible = true
-                else -> binding.bottomNavigation.isVisible = false
+                R.id.preferencesFragment -> true
+                else -> false
             }
+
+            binding.appBarLayout.isVisible = enPantallaPrincipal
+            binding.bottomNavigation.isVisible = enPantallaPrincipal
+
+            binding.floatingActionButton.isVisible = destination.id == R.id.listFragment
+
+            binding.drawerLayout.setDrawerLockMode(
+                if (enPantallaPrincipal) DrawerLayout.LOCK_MODE_UNLOCKED
+                else DrawerLayout.LOCK_MODE_LOCKED_CLOSED
+            )
+
+            invalidateMenu()
         }
 
         /* BOTTOM NAVIGATION MENU */
@@ -126,6 +141,13 @@ class MainActivity : AppCompatActivity() {
                         return true
                     }
                 })
+            }
+
+            /* Muestra la lupa y ordenar solo en la lista */
+            override fun onPrepareMenu(menu: Menu) {
+                val enLista = navController.currentDestination?.id == R.id.listFragment
+                menu.findItem(R.id.action_search).isVisible = enLista
+                menu.findItem(R.id.action_sort).isVisible = enLista
             }
 
             /* Gestiona evento onClick */
