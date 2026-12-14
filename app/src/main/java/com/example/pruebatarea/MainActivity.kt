@@ -7,6 +7,7 @@ import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
 import androidx.navigation.fragment.NavHostFragment
 import com.example.pruebatarea.databinding.ActivityMainBinding
 
@@ -21,6 +22,37 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         val view = binding.root
         setContentView(view)
+        val navHostFragment = supportFragmentManager.findFragmentById(R.id.nav_host_fragment)
+                as NavHostFragment
+        val navController = navHostFragment.navController
+
+        navController.addOnDestinationChangedListener { _, destination, _ ->
+            when (destination.id) {
+                R.id.listFragment,
+                R.id.contactFragment,
+                R.id.preferencesFragment -> binding.bottomNavigation.isVisible = true
+                else -> binding.bottomNavigation.isVisible = false
+            }
+        }
+
+        /* BOTTOM NAVIGATION MENU */
+        binding.bottomNavigation.setOnItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.listFragment -> {
+                    navController.navigate(R.id.listFragment)
+                    true
+                }
+                R.id.contactFragment -> {
+                    navController.navigate(R.id.contactFragment)
+                    true
+                }
+                R.id.preferencesFragment -> {
+                    navController.navigate(R.id.preferencesFragment)
+                    true
+                }
+                else -> false
+            }
+        }
         
 
 

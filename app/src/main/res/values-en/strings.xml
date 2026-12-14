@@ -37,5 +37,8 @@
     <string name="pref_idioma">Language (Spanish/English)</string>
     <string name="pref_tema">Mode (Light/Dark)</string>
     <string name="pref_notificaciones">Notifications (Push/Email)</string>
+    <string name="menu_lista">List</string>
+    <string name="menu_contacto">Contact</string>
+    <string name="menu_preferencias">Preferences</string>
 
 </resources>
