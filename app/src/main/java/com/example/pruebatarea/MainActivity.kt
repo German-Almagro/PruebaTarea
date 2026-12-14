@@ -22,6 +22,21 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         val view = binding.root
         setContentView(view)
+
+        /* Manejo del botón en la barra superior */
+        val toggle = ActionBarDrawerToggle(
+            this, binding.drawerLayout, binding.toolbar,
+            R.string.navigation_drawer_open,
+            R.string.navigation_drawer_close
+        )
+
+        setSupportActionBar(binding.toolbar)
+
+        binding.drawerLayout.addDrawerListener(toggle)
+        toggle.syncState()
+
+
+
         val navHostFragment = supportFragmentManager.findFragmentById(R.id.nav_host_fragment)
                 as NavHostFragment
         val navController = navHostFragment.navController

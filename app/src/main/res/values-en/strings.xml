@@ -40,5 +40,10 @@
     <string name="menu_lista">List</string>
     <string name="menu_contacto">Contact</string>
     <string name="menu_preferencias">Preferences</string>
+    <string name="anadir">Add</string>
+    <string name="cerrar_sesion">Log out</string>
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="usuario">User</string>
 
 </resources>
