@@ -38,9 +38,9 @@ class ZapatoAdapter(var items: List<Zapato>) :
                 .into(binding.ImageViewItem)
 
             if (data.fav)
-                binding.fav.setImageResource(R.drawable.ic_fav_false)
-            else
                 binding.fav.setImageResource(R.drawable.ic_fav_true)
+            else
+                binding.fav.setImageResource(R.drawable.ic_fav_false)
 
             binding.fav.setOnClickListener {
                 if (data.fav)
